@@ -1,0 +1,60 @@
+<html>
+<head>
+<title>snake game.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+snake game.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">turtle </span><span class="s0">import </span><span class="s1">Screen</span>
+<span class="s0">import </span><span class="s1">time</span>
+<span class="s0">from </span><span class="s1">snake </span><span class="s0">import </span><span class="s1">Snake</span>
+<span class="s0">from </span><span class="s1">food </span><span class="s0">import </span><span class="s1">Food</span>
+<span class="s0">from </span><span class="s1">score </span><span class="s0">import </span><span class="s1">scoreboard</span>
+
+<span class="s1">screen </span><span class="s2">= </span><span class="s1">Screen</span><span class="s2">()</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">setup</span><span class="s2">(</span><span class="s1">width</span><span class="s2">=</span><span class="s3">600</span><span class="s2">, </span><span class="s1">height</span><span class="s2">=</span><span class="s3">600</span><span class="s2">)</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">bgcolor</span><span class="s2">(</span><span class="s4">&quot;black&quot;</span><span class="s2">)</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">title</span><span class="s2">(</span><span class="s4">&quot;Snake Game&quot;</span><span class="s2">)</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">tracer</span><span class="s2">(</span><span class="s3">0</span><span class="s2">)</span>
+<span class="s1">snake</span><span class="s2">=</span><span class="s1">Snake</span><span class="s2">()</span>
+<span class="s1">food</span><span class="s2">=</span><span class="s1">Food</span><span class="s2">()</span>
+<span class="s1">score</span><span class="s2">=</span><span class="s1">scoreboard</span><span class="s2">()</span>
+
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">listen</span><span class="s2">()</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">onkey</span><span class="s2">(</span><span class="s1">snake</span><span class="s2">.</span><span class="s1">up</span><span class="s2">,</span><span class="s4">&quot;Up&quot;</span><span class="s2">)</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">onkey</span><span class="s2">(</span><span class="s1">snake</span><span class="s2">.</span><span class="s1">down</span><span class="s2">,</span><span class="s4">&quot;Down&quot;</span><span class="s2">)</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">onkey</span><span class="s2">(</span><span class="s1">snake</span><span class="s2">.</span><span class="s1">left</span><span class="s2">,</span><span class="s4">&quot;Left&quot;</span><span class="s2">)</span>
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">onkey</span><span class="s2">(</span><span class="s1">snake</span><span class="s2">.</span><span class="s1">right</span><span class="s2">,</span><span class="s4">&quot;Right&quot;</span><span class="s2">)</span>
+<span class="s1">game_on </span><span class="s2">= </span><span class="s0">True</span>
+<span class="s0">while </span><span class="s1">game_on</span><span class="s2">:</span>
+    <span class="s1">screen</span><span class="s2">.</span><span class="s1">update</span><span class="s2">()</span>
+    <span class="s1">time</span><span class="s2">.</span><span class="s1">sleep</span><span class="s2">(</span><span class="s3">0.1</span><span class="s2">)</span>
+    <span class="s1">snake</span><span class="s2">.</span><span class="s1">move</span><span class="s2">()</span>
+    <span class="s0">if </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">distance</span><span class="s2">(</span><span class="s1">food</span><span class="s2">) &lt; </span><span class="s3">30</span><span class="s2">:</span>
+        <span class="s1">food</span><span class="s2">.</span><span class="s1">refresh</span><span class="s2">()</span>
+        <span class="s1">score</span><span class="s2">.</span><span class="s1">increase_score</span><span class="s2">()</span>
+    <span class="s0">if </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">xcor</span><span class="s2">() &gt; </span><span class="s3">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">xcor</span><span class="s2">() &lt; -</span><span class="s3">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">ycor</span><span class="s2">() &gt; </span><span class="s3">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">ycor</span><span class="s2">() &lt; -</span><span class="s3">280 </span><span class="s0">or </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">ycor</span><span class="s2">() &gt; </span><span class="s3">280</span><span class="s2">:</span>
+        <span class="s1">game_on </span><span class="s2">= </span><span class="s0">False</span>
+        <span class="s1">score</span><span class="s2">.</span><span class="s1">game_over</span><span class="s2">()</span>
+    <span class="s0">for </span><span class="s1">tims </span><span class="s0">in </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">tims</span><span class="s2">:</span>
+        <span class="s0">if </span><span class="s1">tims </span><span class="s2">== </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">:</span>
+            <span class="s0">pass</span>
+        <span class="s0">elif </span><span class="s1">snake</span><span class="s2">.</span><span class="s1">head</span><span class="s2">.</span><span class="s1">distance</span><span class="s2">(</span><span class="s1">tims</span><span class="s2">) &lt; </span><span class="s3">10</span><span class="s2">:</span>
+            <span class="s1">game_on </span><span class="s2">= </span><span class="s0">False</span>
+            <span class="s1">score</span><span class="s2">.</span><span class="s1">game_over</span><span class="s2">()</span>
+
+
+<span class="s1">screen</span><span class="s2">.</span><span class="s1">exitonclick</span><span class="s2">()</span></pre>
+</body>
+</html>
